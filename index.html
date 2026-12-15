@@ -6,28 +6,25 @@
   <title>Eshan Varma</title>
   <meta
     name="description"
-    content="Academic and professional homepage of Eshan Varma — Accenture Strategy, HIVE CAI Lab (University of Cambridge), and Cornell Johnson MBA."
+    content="Eshan Varma — Accenture Strategy, HIVE CAI Lab (University of Cambridge), and Cornell Johnson MBA."
   />
   <meta property="og:title" content="Eshan Varma" />
   <meta
     property="og:description"
-    content="Senior Strategy Consultant at Accenture Strategy and Affiliated Fellow with the HIVE CAI Lab (CHIA) at the University of Cambridge. Analytic philosophy, Bayesian epistemology, and long-form autonomous agents."
+    content="Senior Strategy Consultant at Accenture Strategy and Affiliated Fellow with the HIVE CAI Lab (CHIA) at the University of Cambridge."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://eshannv.github.io/" />
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32c8.5-15 25-15 25 0s-16.5 15-25 0c-8.5-15-25-15-25 0s16.5 15 25 0z' fill='none' stroke='%23622fb6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
   />
-  <!-- Preload Self-Hosted Fonts So First Click on Italicized Tabs (CV) Is 0ms Instant -->
   <link rel="preload" href="assets/fonts/dmsans-regular-500-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/ebgaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/ebgaramond-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Shared SVG Gradient Definition for Navigation Tab Outline Icons -->
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="accent-purple-indigo" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -38,21 +35,18 @@
     </defs>
   </svg>
 
-  <!-- Zero-Main-Thread GPU-Composited Floating Infinity Stage on Pure White -->
   <div class="infinity-stage" id="infinity-stage" aria-hidden="true">
     <div class="infinity-motes" id="infinity-motes"></div>
   </div>
 
   <div class="journal-sheet">
-    <!-- Top-Left Minimalist Header:
-         Circular Portrait Next to Robert Koons Paper Title Style "Eshan Varma" + Purple Gradient Icon Tabs -->
     <header class="site-header">
       <a href="#home" data-tab-link="home" class="header-portrait-link" aria-label="Eshan Varma — Home">
         <figure class="photo-frame">
           <img
             class="photo-london-headshot"
-            src="assets/images/london-original.jpg?v=38"
-            alt="Portrait of Eshan Varma outside Buckingham Palace"
+            src="assets/images/london-original.jpg"
+            alt="Eshan Varma"
             decoding="async"
           />
         </figure>
@@ -155,11 +149,8 @@
       </div>
     </header>
 
-    <!-- Two-Column Layout: Left Vertical Profile Sidebar + Main Column -->
     <div class="content-layout">
-      <!-- Left Vertical Profile Column (Color Brand Badges + Purple Gradient Labels) -->
-      <aside class="profile-sidebar" aria-label="Academic and Professional Profiles">
-        <!-- Google Scholar -->
+      <aside class="profile-sidebar" aria-label="Profiles">
         <a class="profile-link" data-profile="scholar" href="https://scholar.google.com/citations?user=1ckJWpcAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M12 2L1 9.5 12 17l9-6.14V17h2V9.5L12 2z"/>
@@ -169,7 +160,6 @@
           <span>Google Scholar</span>
         </a>
 
-        <!-- ORCID (#A6CE39 ORCID Green) -->
         <a class="profile-link" data-profile="orcid" href="https://orcid.org/0009-0006-8510-7043" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 256 256" aria-hidden="true">
             <circle fill="#A6CE39" cx="128" cy="128" r="120"/>
@@ -178,7 +168,6 @@
           <span>ORCID</span>
         </a>
 
-        <!-- OpenReview (#A62419 Crimson) -->
         <a class="profile-link" data-profile="openreview" href="https://openreview.net/profile?id=~Eshan_Varma1" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="1.5" y="1.5" width="21" height="21" rx="3.5" fill="#A62419"/>
@@ -187,7 +176,6 @@
           <span>OpenReview</span>
         </a>
 
-        <!-- LinkedIn (#0A66C2 LinkedIn Blue) -->
         <a class="profile-link" data-profile="linkedin" href="https://www.linkedin.com/in/eshanv/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="3.2" fill="#0A66C2"/>
@@ -196,7 +184,6 @@
           <span>LinkedIn</span>
         </a>
 
-        <!-- GitHub (#181717 Black Mark on Pure White Background) -->
         <a class="profile-link" data-profile="github" href="https://github.com/eshannv" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#181717" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
@@ -205,11 +192,8 @@
         </a>
       </aside>
 
-      <!-- Main Column -->
       <main>
-        <!-- ===============================================================
-             TAB 1: HOME — EDIT BIO PARAGRAPHS BELOW
-             =============================================================== -->
+        <!-- Home -->
         <section id="panel-home" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-home">
           <div class="research-prose">
             <p class="dropcap-paragraph">
@@ -227,14 +211,11 @@
             </p>
           </div>
 
-          <!-- Optically Aligned Two Rows of Three Full-Color Institutional Logos:
-               Top Row:    University of Cambridge · CHIA · HIVE CAI Lab
-               Bottom Row: Cornell SC Johnson · Accenture · Thomson Reuters -->
-          <div class="affiliation-grid" aria-label="Institutional and Professional Affiliations">
+          <div class="affiliation-grid" aria-label="Affiliations">
             <div class="affiliation-logo-item">
               <img
                 class="logo-cambridge"
-                src="assets/logos/cambridge.png?v=38"
+                src="assets/logos/cambridge.png"
                 alt="University of Cambridge"
                 decoding="async"
               />
@@ -242,7 +223,7 @@
             <div class="affiliation-logo-item">
               <img
                 class="logo-chia"
-                src="assets/logos/chia.png?v=38"
+                src="assets/logos/chia.png"
                 alt="Centre for Human-Inspired Artificial Intelligence (CHIA)"
                 decoding="async"
               />
@@ -254,11 +235,11 @@
                 href="https://hive.chia.cam.ac.uk/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="HIVE CAI Lab at the University of Cambridge"
+                aria-label="HIVE CAI Lab"
               >
                 <img
                   class="logo-hive"
-                  src="assets/logos/hive.png?v=38"
+                  src="assets/logos/hive.png"
                   alt="HIVE CAI Lab"
                   decoding="async"
                 />
@@ -268,15 +249,15 @@
             <div class="affiliation-logo-item">
               <img
                 class="logo-johnson"
-                src="assets/logos/johnson.png?v=38"
-                alt="Cornell SC Johnson College of Business — Samuel Curtis Johnson Graduate School of Management"
+                src="assets/logos/johnson.png"
+                alt="Cornell SC Johnson College of Business"
                 decoding="async"
               />
             </div>
             <div class="affiliation-logo-item">
               <img
                 class="logo-accenture"
-                src="assets/logos/accenture.png?v=38"
+                src="assets/logos/accenture.png"
                 alt="Accenture"
                 decoding="async"
               />
@@ -284,7 +265,7 @@
             <div class="affiliation-logo-item">
               <img
                 class="logo-tr"
-                src="assets/logos/thomson-reuters.png?v=38"
+                src="assets/logos/thomson-reuters.png"
                 alt="Thomson Reuters"
                 decoding="async"
               />
@@ -292,9 +273,7 @@
           </div>
         </section>
 
-        <!-- ===============================================================
-             TAB 2: RESEARCH & PREPRINTS — EDIT PAPERS OR ADD NEW <li class="entry-item"> BLOCKS BELOW
-             =============================================================== -->
+        <!-- Research -->
         <section id="panel-research" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-research">
           <h2 class="section-heading">Research Program &amp; Work in Progress</h2>
 
@@ -307,7 +286,6 @@
           </div>
 
           <ul class="entry-list">
-            <!-- Paper I -->
             <li class="entry-item">
               <h3 class="entry-title">
                 <span class="section-num">I.</span>From Value Embodiment to Value Persistence: Measuring Value-Memory Failures in Long-Horizon Conversational AI
@@ -319,7 +297,6 @@
               </p>
             </li>
 
-            <!-- Paper II -->
             <li class="entry-item">
               <h3 class="entry-title">
                 <span class="section-num">II.</span>Science within Sufficient Reason: A Humean and Kantian Analysis of Some Epistemic Principles
@@ -330,7 +307,6 @@
               </p>
             </li>
 
-            <!-- Paper III -->
             <li class="entry-item">
               <h3 class="entry-title">
                 <span class="section-num">III.</span>The Epistemology of Human Testimony: Formalizing Improbable Testimony
@@ -344,29 +320,16 @@
           </ul>
         </section>
 
-        <!-- ===============================================================
-             TAB 3: NOTES — ADD SHORT ESSAYS OR WORKING NOTES HERE WHEN READY
-             =============================================================== -->
+        <!-- Notes -->
         <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-notes">
           <h2 class="section-heading">Philosophical &amp; Technical Notes</h2>
 
           <div class="research-prose">
             <p>Forthcoming.</p>
           </div>
-
-          <!-- TO ADD A NOTE LATER: Copy and uncomment the template below directly on GitHub:
-          <ul class="entry-list">
-            <li class="entry-item">
-              <h3 class="entry-title"><span class="section-num">I.</span>Your Note Title Here</h3>
-              <p class="entry-summary">Write your note summary or short essay paragraph here.</p>
-            </li>
-          </ul>
-          -->
         </section>
 
-        <!-- ===============================================================
-             TAB 4: HIGHLIGHTS — EDIT OR ADD PRESS & FEATURE SPOTLIGHTS BELOW
-             =============================================================== -->
+        <!-- Highlights -->
         <section id="panel-highlights" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-highlights">
           <h2 class="section-heading">Highlights</h2>
 
@@ -387,14 +350,11 @@
           </ul>
         </section>
 
-        <!-- ===============================================================
-             TAB 5: CURRICULUM VITAE (ORGANIZATION-FIRST + LINKEDIN PROGRESSION TIMELINE)
-             =============================================================== -->
+        <!-- CV -->
         <section id="panel-cv" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cv">
           <div class="cv-container">
             <h2 class="section-heading">Work &amp; Research Experience</h2>
 
-            <!-- Organization: Accenture Strategy (Location Underneath + 2-Role LinkedIn Timeline) -->
             <div class="cv-org-block">
               <div class="cv-org-header">
                 <h3 class="cv-org-name">Accenture Strategy</h3>
@@ -424,7 +384,6 @@
               </div>
             </div>
 
-            <!-- Organization: CHIA / HIVE CAI Lab, University of Cambridge (2-Role Timeline) -->
             <div class="cv-org-block">
               <div class="cv-org-header">
                 <h3 class="cv-org-name">Centre for Human-Inspired Artificial Intelligence (CHIA), University of Cambridge</h3>
@@ -451,7 +410,6 @@
               </div>
             </div>
 
-            <!-- Organization: Thomson Reuters (3 Progressive Roles Connected Upward by Timeline) -->
             <div class="cv-org-block">
               <div class="cv-org-header">
                 <h3 class="cv-org-name">Thomson Reuters</h3>
@@ -487,7 +445,6 @@
 
             <h2 class="section-heading">Education</h2>
 
-            <!-- Institution: Cornell Johnson -->
             <div class="cv-org-block">
               <div class="cv-org-header">
                 <h3 class="cv-org-name">Samuel Curtis Johnson Graduate School of Management, Cornell University</h3>
@@ -508,7 +465,6 @@
               </div>
             </div>
 
-            <!-- Institution: University of St. Thomas -->
             <div class="cv-org-block">
               <div class="cv-org-header">
                 <h3 class="cv-org-name">Opus College of Business, University of St. Thomas</h3>
@@ -536,17 +492,16 @@
     &copy; <span id="copyright-year">2026</span> Eshan Varma
   </footer>
 
-  <!-- Bottom-Right "∞" Floating Motion Toggle (Automatically Hibernates When Tab Is Inactive) -->
   <button
     type="button"
     id="infinity-toggle"
-    class="orbital-toggle-btn"
+    class="motion-toggle"
     aria-pressed="true"
-    title="Toggle floating infinity symbols (automatically pauses and frees memory when tab is inactive)"
+    title="Toggle background motion"
   >
     &infin;
   </button>
 
-  <script src="script.js?v=40"></script>
+  <script src="script.js"></script>
 </body>
 </html>
