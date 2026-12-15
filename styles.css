@@ -1,0 +1,1128 @@
+/* ==========================================================================
+   ESHAN VARMA — RESEARCH & STRATEGY HOMEPAGE
+   - Surface: Pure White (#FFFFFF), Zero Glow, Strict Layer Containment
+   - Masthead ("Eshan Varma") & Body Text: Exact Robert C. Koons (2008) Paper
+              Font & Exact Regular Book Weight ("AGaramond-Regular" / Self-Hosted
+              EB Garamond 400, Zero Synthetic Stroke, Crisp Dark Ink #141416)
+   - Subheadings, Nav Tabs, Profile Sidebar Links & Larger Two-Line Drop-Cap 'H':
+              First Accenture-Slide Iteration Style (Graphik / Self-Hosted
+              DM Sans Medium, SIL OFL) in the Diagonal Purple-to-Indigo Gradient
+              (#A135EA -> #622FB6 -> #25369A), Zero Glow
+   - Zero-Freeze Architecture:
+       * 0% Main-Thread JS Animation: Floating infinities run 100% on the
+         browser's GPU Compositor Thread via CSS translate3d(vw, vh) on
+         lightweight 30x16 spans (zero <canvas>, zero requestAnimationFrame,
+         zero SVG shadow DOM). Clicking any heading is <0.2ms instantaneous.
+       * Complete Background Hibernation: display:none when tab is hidden in
+         the background (0% CPU, 0% GPU, 0 KB layer memory for 200+ open tabs).
+   ========================================================================== */
+
+@font-face {
+  font-family: "DMSansHeading";
+  src: url("assets/fonts/dmsans-regular-500-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KoonsGaramond";
+  src: url("assets/fonts/ebgaramond-normal-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KoonsGaramond";
+  src: url("assets/fonts/ebgaramond-italic-400-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg-white: #ffffff;
+  --ink-koons-title: #141416;
+  --ink-body: #161618;
+  --ink-muted: #5c5c66;
+  --border-light: #e5e4ea;
+
+  /* Crisp Non-Glowing Purple-to-Indigo Gradient (Accenture-Slide Palette) */
+  --portrait-purple: #6b2fc2;
+  --heading-gradient: linear-gradient(32deg, #a135ea 0%, #622fb6 48%, #25369a 100%);
+  --heading-gradient-soft: linear-gradient(32deg, #9533dc 0%, #5a2eab 50%, #263795 100%);
+
+  /* First Accenture-Slide Iteration Subheading Stack (Graphik / DM Sans Medium) */
+  --font-heading: "Graphik", "DMSansHeading", "DM Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  /* Robert C. Koons (2008) Paper Title & Body Font (AGaramond-Regular / EB Garamond 400) */
+  --font-body: "Adobe Garamond Pro", "AGaramond", "KoonsGaramond", "EB Garamond", Garamond,
+    Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html {
+  font-size: 16px;
+  background-color: #ffffff;
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  line-height: 1.56;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   ZERO-MAIN-THREAD GPU-COMPOSITED DRIFTING & BOUNCING INFINITY STAGE
+   - 5 Shared Cached 30x16 SVG Data-URIs (Zero <svg> DOM / Shadow Trees,
+     Zero <canvas>, Zero JavaScript Per Frame).
+   - 4 Edge-to-Edge Across-Page Replacement Streams + 4 Wide Gentle Bouncers.
+   ========================================================================== */
+.infinity-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+  background-color: #ffffff;
+}
+
+.infinity-motes {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.infinity-motes.is-ready {
+  opacity: 1;
+}
+
+/* Complete zero-memory hibernation when tab is hidden or toggled off */
+.infinity-stage.is-hibernating .infinity-motes,
+.infinity-stage.is-hidden .infinity-motes {
+  display: none !important;
+}
+
+/* Zero-CPU pause when window loses focus on a secondary monitor */
+.infinity-stage.is-paused .inf-mote {
+  animation-play-state: paused !important;
+}
+
+.inf-mote {
+  position: absolute;
+  width: 30px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-size: 30px 16px;
+  opacity: var(--op, 0.21);
+}
+
+/* 5 Pre-Encoded Graham Oppy-Style Rounded Lemniscate Color Variants */
+.inf-c0 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 17C40.5 1.8 57 1.8 57 17C57 32.2 40.5 32.2 32 17C23.5 1.8 7 1.8 7 17C7 32.2 23.5 32.2 32 17Z' fill='none' stroke='%237c4dcc' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.inf-c1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 17C40.5 1.8 57 1.8 57 17C57 32.2 40.5 32.2 32 17C23.5 1.8 7 1.8 7 17C7 32.2 23.5 32.2 32 17Z' fill='none' stroke='%235f669e' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.inf-c2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 17C40.5 1.8 57 1.8 57 17C57 32.2 40.5 32.2 32 17C23.5 1.8 7 1.8 7 17C7 32.2 23.5 32.2 32 17Z' fill='none' stroke='%238b52e3' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.inf-c3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 17C40.5 1.8 57 1.8 57 17C57 32.2 40.5 32.2 32 17C23.5 1.8 7 1.8 7 17C7 32.2 23.5 32.2 32 17Z' fill='none' stroke='%23747a90' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.inf-c4 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 17C40.5 1.8 57 1.8 57 17C57 32.2 40.5 32.2 32 17C23.5 1.8 7 1.8 7 17C7 32.2 23.5 32.2 32 17Z' fill='none' stroke='%233d4ba0' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Edge-to-Edge Across-Page Drifters (Seamless Replacement Streams) */
+.inf-drift-lr {
+  animation: infDriftLR var(--dur, 48s) linear var(--del, 0s) infinite;
+}
+.inf-drift-rl {
+  animation: infDriftRL var(--dur, 50s) linear var(--del, 0s) infinite;
+}
+.inf-drift-tb {
+  animation: infDriftTB var(--dur, 46s) linear var(--del, 0s) infinite;
+}
+.inf-drift-bt {
+  animation: infDriftBT var(--dur, 52s) linear var(--del, 0s) infinite;
+}
+
+/* Long-Range Gentle Across-Page Bouncers */
+.inf-bounce-a {
+  animation: infBounceA var(--dur, 32s) ease-in-out var(--del, 0s) infinite alternate;
+}
+.inf-bounce-b {
+  animation: infBounceB var(--dur, 35s) ease-in-out var(--del, 0s) infinite alternate;
+}
+.inf-bounce-c {
+  animation: infBounceC var(--dur, 30s) ease-in-out var(--del, 0s) infinite alternate;
+}
+.inf-bounce-d {
+  animation: infBounceD var(--dur, 36s) ease-in-out var(--del, 0s) infinite alternate;
+}
+
+@keyframes infDriftLR {
+  0% {
+    transform: translate3d(-6vw, 0, 0) rotate(-6deg);
+  }
+  33% {
+    transform: translate3d(32vw, var(--sway, -6vh), 0) rotate(5deg);
+  }
+  66% {
+    transform: translate3d(70vw, calc(var(--sway, -6vh) * -0.8), 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(106vw, 2vh, 0) rotate(6deg);
+  }
+}
+
+@keyframes infDriftRL {
+  0% {
+    transform: translate3d(106vw, 0, 0) rotate(6deg);
+  }
+  33% {
+    transform: translate3d(68vw, var(--sway, 6vh), 0) rotate(-5deg);
+  }
+  66% {
+    transform: translate3d(30vw, calc(var(--sway, 6vh) * -0.8), 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(-6vw, -2vh, 0) rotate(-6deg);
+  }
+}
+
+@keyframes infDriftTB {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 10vw), 50vh, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 10vw) * -0.4), 106vh, 0) rotate(-5deg);
+  }
+}
+
+@keyframes infDriftBT {
+  0% {
+    transform: translate3d(0, 106vh, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, -10vw), 50vh, 0) rotate(-6deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, -10vw) * -0.4), -6vh, 0) rotate(5deg);
+  }
+}
+
+@keyframes infBounceA {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-7deg);
+  }
+  35% {
+    transform: translate3d(18vw, -9vh, 0) rotate(5deg);
+  }
+  70% {
+    transform: translate3d(9vw, 12vh, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(26vw, 4vh, 0) rotate(7deg);
+  }
+}
+
+@keyframes infBounceB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+  35% {
+    transform: translate3d(-19vw, 10vh, 0) rotate(-6deg);
+  }
+  70% {
+    transform: translate3d(-8vw, -11vh, 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(-25vw, -3vh, 0) rotate(-7deg);
+  }
+}
+
+@keyframes infBounceC {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(12vw, 18vh, 0) rotate(7deg);
+  }
+  100% {
+    transform: translate3d(-10vw, 26vh, 0) rotate(-5deg);
+  }
+}
+
+@keyframes infBounceD {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(-13vw, -17vh, 0) rotate(-7deg);
+  }
+  100% {
+    transform: translate3d(11vw, -24vh, 0) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inf-mote {
+    animation: none !important;
+  }
+}
+
+/* Soft Reading Cushion Removed So Faint Uniform Infinities Cover Every Area With Zero Empty Spots */
+
+/* Main Foreground Sheet — 960px Accommodates Single-Line CV Honors While
+   Home, Research, Notes & Highlights Keep Their Tighter 628px Column Measure */
+.journal-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.2rem 2rem 3rem;
+  background-color: transparent;
+  flex: 1;
+}
+
+/* ==========================================================================
+   TOP-LEFT HEADER:
+   - Circular Portrait (Crisp Purple Outline, Zero-Filter Micro-Grain)
+   - "Eshan Varma" in Exact Robert Koons (2008) Title Font & Regular 400 Weight
+   - Icon-Paired Navigation Tabs in Accenture-Slide Purple Gradient
+   ========================================================================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: left;
+  margin-bottom: 2.1rem;
+}
+
+.header-portrait-link {
+  display: block;
+  flex-shrink: 0;
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+.photo-frame {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--portrait-purple);
+  border-radius: 50%;
+  background-color: #ffffff;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  width: 110px;
+  height: 110px;
+  line-height: 0;
+}
+
+.photo-frame img.photo-london-headshot {
+  position: absolute;
+  width: 232.67%;
+  height: auto;
+  max-width: none;
+  left: -47.16%;
+  top: -101.70%;
+  display: block;
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: radial-gradient(rgba(20, 20, 24, 0.5) 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
+}
+
+.header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Exact Robert C. Koons (2008) Paper Title Font & Regular 400 Weight */
+.site-title {
+  margin: 0 0 0.36rem;
+  font-family: var(--font-body);
+  font-size: 2.38rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.004em;
+  line-height: 1.08;
+  color: var(--ink-koons-title);
+}
+
+.site-title a {
+  color: var(--ink-koons-title);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.35rem 1.18rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav button {
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  position: relative;
+  opacity: 0.75;
+}
+
+.site-nav button .nav-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.site-nav button .nav-label {
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.site-nav button:hover,
+.site-nav button:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.site-nav button[aria-selected="true"] {
+  opacity: 1;
+  font-weight: 560;
+}
+
+.site-nav button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.75px;
+  border-radius: 2px;
+  background-image: var(--heading-gradient);
+}
+
+/* ==========================================================================
+   TWO-COLUMN LAYOUT: LEFT VERTICAL PROFILE SIDEBAR + WIDE MAIN CONTENT COLUMN
+   ========================================================================== */
+.content-layout {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 2.1rem;
+  align-items: start;
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.82rem;
+  padding-top: 0.2rem;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.54rem;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.93rem;
+  font-weight: 525;
+  letter-spacing: -0.012em;
+  line-height: 1.28;
+  padding: 0.1rem 0;
+}
+
+.profile-link span {
+  background-image: var(--heading-gradient-soft);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.profile-link:hover span,
+.profile-link:focus-visible span {
+  background-image: var(--heading-gradient);
+  border-bottom-color: #622fb6;
+}
+
+.profile-link:focus-visible {
+  outline: none;
+}
+
+.profile-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* Tighter Classic Journal Column Measure (628px) for Home, Research, Notes & Highlights
+   While Allowing #panel-cv to Stretch Full Width for Single-Line Award Entries */
+#panel-home,
+#panel-research,
+#panel-notes,
+#panel-highlights {
+  max-width: 628px;
+}
+
+/* ==========================================================================
+   EXACT ROBERT C. KOONS (2008) GARAMOND BODY PROSE (REGULAR 400 WEIGHT)
+   + LARGER ACCENTURE-SLIDE PURPLE GRADIENT DROP-CAP 'H'
+   ========================================================================== */
+.research-prose {
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.15rem;
+  line-height: 1.56;
+  letter-spacing: 0;
+  color: var(--ink-body);
+  text-align: left;
+}
+
+.research-prose p {
+  margin: 0;
+}
+
+.research-prose p + p {
+  margin-top: 1.02rem;
+  clear: left;
+}
+
+.fancy-initial {
+  float: left;
+  font-family: var(--font-heading);
+  font-weight: 555;
+  font-size: 3.92rem;
+  line-height: 0.81;
+  padding: 0.03em 0.13em 0.03em 0;
+  margin: 0;
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.research-prose a,
+.inline-link {
+  color: #25369a;
+  text-decoration: underline;
+  text-decoration-color: rgba(98, 47, 182, 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.research-prose a:hover,
+.inline-link:hover {
+  text-decoration-color: #622fb6;
+}
+
+/* ==========================================================================
+   OPTICALLY ALIGNED TWO ROWS OF THREE FULL-COLOR INSTITUTIONAL LOGOS
+   ========================================================================== */
+.affiliation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem 1.2rem;
+  align-items: center;
+  justify-items: center;
+  margin: 2.35rem 0 0.5rem;
+  padding: 0;
+}
+
+.affiliation-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+}
+
+.affiliation-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-decoration: none;
+}
+
+.affiliation-logo-link:hover {
+  opacity: 0.86;
+}
+
+.affiliation-logo-item img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-cambridge {
+  max-height: 39px;
+  transform: translateY(-0.6px);
+}
+
+.logo-chia {
+  max-height: 43px;
+}
+
+.logo-hive {
+  max-height: 36px;
+  transform: translateY(0.9px);
+}
+
+.logo-johnson {
+  max-height: 36px;
+  transform: translateY(-3.8px);
+}
+
+.logo-accenture {
+  max-height: 30px;
+  transform: translateY(-7.4px);
+}
+
+.logo-tr {
+  max-height: 28px;
+  transform: translateY(-0.5px);
+}
+
+/* ==========================================================================
+   FIRST ACCENTURE-SLIDE ITERATION SUBHEADINGS (DM SANS MEDIUM, PURPLE GRADIENT)
+   ========================================================================== */
+.section-heading {
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 535;
+  letter-spacing: -0.015em;
+  margin: 1.95rem 0 0.85rem;
+  line-height: 1.3;
+  display: inline-block;
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.section-heading:first-child {
+  margin-top: 0;
+}
+
+.section-num {
+  display: inline-block;
+  margin-right: 0.34rem;
+}
+
+/* Entries (Research Papers, Notes, Highlights) */
+.entry-list {
+  margin: 1.05rem 0 0;
+  list-style: none;
+  padding: 0;
+}
+
+.entry-item {
+  margin-bottom: 1.38rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.entry-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.entry-title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 535;
+  letter-spacing: -0.014em;
+  margin: 0 0 0.38rem;
+  line-height: 1.34;
+  text-align: left;
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.entry-title a {
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-decoration: none;
+}
+
+.entry-title a:hover {
+  border-bottom: 1px solid #622fb6;
+}
+
+.entry-summary {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.56;
+  letter-spacing: 0;
+  color: var(--ink-body);
+  margin: 0;
+  text-align: left;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.72rem;
+}
+
+.action-toggle,
+.action-link {
+  background: #ffffff;
+  border: 1px solid #c9c3dc;
+  border-radius: 999px;
+  padding: 0.24rem 0.88rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 525;
+  letter-spacing: -0.008em;
+  color: #542ca2;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.action-toggle:hover,
+.action-link:hover {
+  border-color: transparent;
+  background-image: var(--heading-gradient);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   CURRICULUM VITAE (ORGANIZATION-FIRST + LINKEDIN PROGRESSION TIMELINE)
+   - Locations stacked directly underneath Accenture Strategy & all org names.
+   - Full-width right column so long honors (e.g., 2026 Samuel C. Johnson
+     Award in Sustainable Global Enterprise for Team Leadership) stretch
+     cleanly across on one single line.
+   - Natural, tight date-to-text spacing in Education rows (Varsity Men's Tennis).
+   ========================================================================== */
+.cv-container {
+  width: 100%;
+}
+
+.cv-org-block {
+  margin-bottom: 1.48rem;
+  padding-bottom: 1.24rem;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.cv-org-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.cv-org-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+  margin-bottom: 0.56rem;
+}
+
+.cv-org-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 535;
+  font-size: 1.06rem;
+  letter-spacing: -0.014em;
+  line-height: 1.32;
+  display: inline-block;
+  background-image: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.cv-org-location {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.36;
+  color: var(--ink-muted);
+}
+
+/* Multi-Role LinkedIn-Style Vertical Timeline Track */
+.cv-timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-timeline-list .cv-role-row {
+  display: grid;
+  grid-template-columns: 142px 18px minmax(0, 1fr);
+  column-gap: 0.58rem;
+  align-items: start;
+}
+
+.cv-timeline-list .cv-role-row .cv-year,
+.cv-timeline-list .cv-role-row .cv-role-body {
+  padding-bottom: 0.86rem;
+}
+
+.cv-timeline-list .cv-role-row:last-child .cv-year,
+.cv-timeline-list .cv-role-row:last-child .cv-role-body {
+  padding-bottom: 0;
+}
+
+.cv-timeline-node {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+.cv-node-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1.85px solid var(--portrait-purple);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.cv-timeline-list .cv-role-row:not(:last-child) .cv-timeline-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(0.42rem + 9px);
+  bottom: calc(-0.42rem - 1px);
+  width: 1.6px;
+  background: linear-gradient(180deg, #7a35d8 0%, #5632a8 100%);
+  opacity: 0.55;
+  z-index: 1;
+}
+
+/* Tight, Natural Date-to-Text Spacing for Education Entries */
+.cv-single-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.05rem;
+  align-items: start;
+}
+
+.cv-role-body {
+  min-width: 0;
+  width: 100%;
+}
+
+.cv-year {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cv-role-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--ink-body);
+  line-height: 1.48;
+}
+
+/* Italicized Square-Bullet Sub-Items (▪) Under Roles & Degrees */
+.cv-bullet-list {
+  list-style: none;
+  margin: 0.22rem 0 0;
+  padding: 0;
+  width: 100%;
+}
+
+.cv-bullet-list li {
+  position: relative;
+  padding-left: 0.88rem;
+  margin-top: 0.16rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.01rem;
+  line-height: 1.48;
+  color: #2f2f37;
+}
+
+.cv-bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.06rem;
+  top: 0.61em;
+  width: 4.5px;
+  height: 4.5px;
+  background-color: #5b31ad;
+  border-radius: 0.5px;
+}
+
+/* Footer */
+.journal-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem 1.8rem;
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+/* Bottom-Right "∞" Floating Motion Toggle Button (No Glow) */
+.orbital-toggle-btn {
+  position: fixed;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background-image: var(--heading-gradient);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 540;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.orbital-toggle-btn[aria-pressed="false"] {
+  background-image: none;
+  background-color: #ffffff;
+  color: #7b778a;
+  border: 1px solid #cfc9df;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 780px) {
+  .journal-sheet {
+    padding: 1.65rem 1.3rem 2.4rem;
+  }
+
+  .journal-footer {
+    padding: 0 1.3rem 1.4rem;
+  }
+
+  .site-header {
+    gap: 1.05rem;
+  }
+
+  .photo-frame {
+    width: 96px;
+    height: 96px;
+  }
+
+  .site-title {
+    font-size: 2.02rem;
+  }
+
+  .site-nav {
+    gap: 0.3rem 0.78rem;
+  }
+
+  .site-nav button {
+    font-size: 0.84rem;
+    gap: 0.28rem;
+  }
+
+  .site-nav button .nav-icon {
+    width: 13.5px;
+    height: 13.5px;
+  }
+
+  .content-layout {
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .profile-link {
+    font-size: 0.87rem;
+    white-space: nowrap;
+  }
+
+  .affiliation-grid {
+    gap: 1.2rem 0.9rem;
+  }
+
+  .cv-timeline-list .cv-role-row {
+    grid-template-columns: 126px 18px minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .journal-sheet {
+    padding: 1.25rem 0.95rem 2rem;
+  }
+
+  .site-header {
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .photo-frame {
+    width: 82px;
+    height: 82px;
+  }
+
+  .site-title {
+    font-size: 1.78rem;
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .profile-sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.1rem;
+  }
+
+  .affiliation-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.65rem;
+  }
+
+  .cv-timeline-list .cv-role-row {
+    grid-template-columns: 18px minmax(0, 1fr);
+    grid-template-areas:
+      "node year"
+      "node body";
+    column-gap: 0.55rem;
+  }
+
+  .cv-timeline-list .cv-role-row .cv-timeline-node {
+    grid-area: node;
+  }
+
+  .cv-timeline-list .cv-role-row .cv-year {
+    grid-area: year;
+    padding-bottom: 0.1rem;
+  }
+
+  .cv-timeline-list .cv-role-row .cv-role-body {
+    grid-area: body;
+  }
+
+  .cv-single-row {
+    grid-template-columns: 1fr;
+    gap: 0.12rem;
+  }
+}

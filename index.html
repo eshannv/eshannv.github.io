@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eshan Varma</title>
+  <meta
+    name="description"
+    content="Academic and professional homepage of Eshan Varma — Accenture Strategy, HIVE CAI Lab (University of Cambridge), and Cornell Johnson MBA."
+  />
+  <meta property="og:title" content="Eshan Varma" />
+  <meta
+    property="og:description"
+    content="Senior Strategy Consultant at Accenture Strategy and Affiliated Fellow with the HIVE CAI Lab (CHIA) at the University of Cambridge. Analytic philosophy, Bayesian epistemology, and long-form autonomous agents."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eshannv.github.io/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32c8.5-15 25-15 25 0s-16.5 15-25 0c-8.5-15-25-15-25 0s16.5 15 25 0z' fill='none' stroke='%23622fb6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <!-- Preload Self-Hosted Fonts So First Click on Italicized Tabs (CV) Is 0ms Instant -->
+  <link rel="preload" href="assets/fonts/dmsans-regular-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/ebgaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/ebgaramond-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=40" />
+</head>
+<body>
+  <!-- Shared SVG Gradient Definition for Navigation Tab Outline Icons -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="accent-purple-indigo" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a135ea" />
+        <stop offset="50%" stop-color="#622fb6" />
+        <stop offset="100%" stop-color="#25369a" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Zero-Main-Thread GPU-Composited Floating Infinity Stage on Pure White -->
+  <div class="infinity-stage" id="infinity-stage" aria-hidden="true">
+    <div class="infinity-motes" id="infinity-motes"></div>
+  </div>
+
+  <div class="journal-sheet">
+    <!-- Top-Left Minimalist Header:
+         Circular Portrait Next to Robert Koons Paper Title Style "Eshan Varma" + Purple Gradient Icon Tabs -->
+    <header class="site-header">
+      <a href="#home" data-tab-link="home" class="header-portrait-link" aria-label="Eshan Varma — Home">
+        <figure class="photo-frame">
+          <img
+            class="photo-london-headshot"
+            src="assets/images/london-original.jpg?v=38"
+            alt="Portrait of Eshan Varma outside Buckingham Palace"
+            decoding="async"
+          />
+        </figure>
+      </a>
+
+      <div class="header-text">
+        <h1 class="site-title">
+          <a href="#home" data-tab-link="home">Eshan Varma</a>
+        </h1>
+        <nav aria-label="Primary Navigation">
+          <ul class="site-nav" role="tablist">
+            <li role="presentation">
+              <button role="tab" id="tab-btn-home" aria-controls="panel-home" aria-selected="true" data-tab="home">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3.5 10.5L12 3.5l8.5 7v9a1 1 0 0 1-1 1h-5.2v-6.2H9.7v6.2H4.5a1 1 0 0 1-1-1v-9z"
+                  />
+                </svg>
+                <span class="nav-label">Home</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button role="tab" id="tab-btn-research" aria-controls="panel-research" aria-selected="false" data-tab="research">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.2c-2.1-1.4-5.1-1.7-8-1.2v13.2c2.9-.5 5.9-.2 8 1.3m0-13.3c2.1-1.4 5.1-1.7 8-1.2v13.2c-2.9-.5-5.9-.2-8 1.3m0-13.3v13.3"
+                  />
+                </svg>
+                <span class="nav-label">Research &amp; Preprints</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button role="tab" id="tab-btn-notes" aria-controls="panel-notes" aria-selected="false" data-tab="notes">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14.5 3.8H7a2 2 0 0 0-2 2v12.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9.9l-4.5-4.5z"
+                  />
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14.2 3.8v4.7H19M8.5 12.5h7M8.5 16h5"
+                  />
+                </svg>
+                <span class="nav-label">Notes</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button role="tab" id="tab-btn-highlights" aria-controls="panel-highlights" aria-selected="false" data-tab="highlights">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 3.4l2.45 5.35 5.85.65-4.35 3.98 1.18 5.77L12 16.25l-5.13 2.9 1.18-5.77L3.7 9.4l5.85-.65L12 3.4z"
+                  />
+                </svg>
+                <span class="nav-label">Highlights</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button role="tab" id="tab-btn-cv" aria-controls="panel-cv" aria-selected="false" data-tab="cv">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect
+                    x="4.5"
+                    y="3.5"
+                    width="15"
+                    height="17"
+                    rx="2"
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                  />
+                  <circle cx="9.2" cy="8.6" r="1.7" stroke="url(#accent-purple-indigo)" stroke-width="1.75" />
+                  <path
+                    stroke="url(#accent-purple-indigo)"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    d="M13.2 8.6h3.2M7.6 13.4h8.8M7.6 16.8h6.2"
+                  />
+                </svg>
+                <span class="nav-label">CV</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Two-Column Layout: Left Vertical Profile Sidebar + Main Column -->
+    <div class="content-layout">
+      <!-- Left Vertical Profile Column (Color Brand Badges + Purple Gradient Labels) -->
+      <aside class="profile-sidebar" aria-label="Academic and Professional Profiles">
+        <!-- Google Scholar -->
+        <a class="profile-link" data-profile="scholar" href="https://scholar.google.com/citations?user=1ckJWpcAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M12 2L1 9.5 12 17l9-6.14V17h2V9.5L12 2z"/>
+            <path fill="#356AC3" d="M12 17L5 12.23V16c0 3.31 3.13 6 7 6s7-2.69 7-6v-3.77L12 17z"/>
+            <circle fill="#A0C3FF" cx="12" cy="15.5" r="3.6"/>
+          </svg>
+          <span>Google Scholar</span>
+        </a>
+
+        <!-- ORCID (#A6CE39 ORCID Green) -->
+        <a class="profile-link" data-profile="orcid" href="https://orcid.org/0009-0006-8510-7043" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <circle fill="#A6CE39" cx="128" cy="128" r="120"/>
+            <path fill="#FFFFFF" d="M88.5 184.2H71.2V83.1h17.3v101.1zM79.8 68.4c-6.1 0-11-4.9-11-11s4.9-11 11-11 11 4.9 11 11-4.9 11-11 11zm59.7 14.7c33.2 0 53.8 20.6 53.8 50.5 0 30.8-21.3 50.6-54.1 50.6h-32.7V83.1h33zm-15.7 85.9h14.5c23.1 0 37.3-13.2 37.3-35.4 0-21.7-14-35.3-37.5-35.3h-14.3V169z"/>
+          </svg>
+          <span>ORCID</span>
+        </a>
+
+        <!-- OpenReview (#A62419 Crimson) -->
+        <a class="profile-link" data-profile="openreview" href="https://openreview.net/profile?id=~Eshan_Varma1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="21" height="21" rx="3.5" fill="#A62419"/>
+            <path fill="#FFFFFF" d="M7.7 7.4c-2.35 0-4 1.85-4 4.6s1.65 4.6 4 4.6 4-1.85 4-4.6-1.65-4.6-4-4.6zm0 7.55c-1.42 0-2.3-1.15-2.3-2.95s.88-2.95 2.3-2.95 2.3 1.15 2.3 2.95-.88 2.95-2.3 2.95zm5.45-7.35h3.55c1.95 0 3.15 1.02 3.15 2.68 0 1.22-.65 2.08-1.72 2.45l2.02 3.67h-1.9l-1.78-3.38h-1.67v3.38h-1.65V7.6zm1.65 4.08h1.7c.98 0 1.56-.45 1.56-1.26 0-.8-.58-1.25-1.56-1.25h-1.7v2.51z"/>
+          </svg>
+          <span>OpenReview</span>
+        </a>
+
+        <!-- LinkedIn (#0A66C2 LinkedIn Blue) -->
+        <a class="profile-link" data-profile="linkedin" href="https://www.linkedin.com/in/eshanv/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="3.2" fill="#0A66C2"/>
+            <path fill="#FFFFFF" d="M8.34 18.34H5.67V9.75h2.67v8.59zM7 8.58a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.34 9.76h-2.66v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2v4.26h-2.67V9.75h2.56v1.17h.04c.36-.68 1.23-1.39 2.53-1.39 2.7 0 3.19 1.78 3.19 4.09v4.72z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <!-- GitHub (#181717 Black Mark on Pure White Background) -->
+        <a class="profile-link" data-profile="github" href="https://github.com/eshannv" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#181717" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </aside>
+
+      <!-- Main Column -->
+      <main>
+        <!-- ===============================================================
+             TAB 1: HOME — EDIT BIO PARAGRAPHS BELOW
+             =============================================================== -->
+        <section id="panel-home" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-home">
+          <div class="research-prose">
+            <p class="dropcap-paragraph">
+              <span class="fancy-initial">H</span>ello, I&rsquo;m currently a Senior Strategy Consultant at Accenture
+              Strategy and affiliated with the
+              <a data-affiliation="hive" href="https://hive.chia.cam.ac.uk/" target="_blank" rel="noopener noreferrer">HIVE CAI Lab</a>
+              at the University of Cambridge. I earned my MBA as a Consortium Fellow from the Johnson Graduate School
+              of Management at Cornell University.
+            </p>
+            <p>
+              My research interests lie in analytic philosophy, Bayesian epistemology, and human&ndash;AI
+              interaction&mdash;specifically studying long-form autonomous agents. In particular, I investigate how
+              formal accounts of evidential support, probabilistic belief updating, and epistemic trust apply when
+              humans delegate extended reasoning tasks to autonomous systems.
+            </p>
+          </div>
+
+          <!-- Optically Aligned Two Rows of Three Full-Color Institutional Logos:
+               Top Row:    University of Cambridge · CHIA · HIVE CAI Lab
+               Bottom Row: Cornell SC Johnson · Accenture · Thomson Reuters -->
+          <div class="affiliation-grid" aria-label="Institutional and Professional Affiliations">
+            <div class="affiliation-logo-item">
+              <img
+                class="logo-cambridge"
+                src="assets/logos/cambridge.png?v=38"
+                alt="University of Cambridge"
+                decoding="async"
+              />
+            </div>
+            <div class="affiliation-logo-item">
+              <img
+                class="logo-chia"
+                src="assets/logos/chia.png?v=38"
+                alt="Centre for Human-Inspired Artificial Intelligence (CHIA)"
+                decoding="async"
+              />
+            </div>
+            <div class="affiliation-logo-item">
+              <a
+                class="affiliation-logo-link"
+                data-affiliation="hive"
+                href="https://hive.chia.cam.ac.uk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HIVE CAI Lab at the University of Cambridge"
+              >
+                <img
+                  class="logo-hive"
+                  src="assets/logos/hive.png?v=38"
+                  alt="HIVE CAI Lab"
+                  decoding="async"
+                />
+              </a>
+            </div>
+
+            <div class="affiliation-logo-item">
+              <img
+                class="logo-johnson"
+                src="assets/logos/johnson.png?v=38"
+                alt="Cornell SC Johnson College of Business — Samuel Curtis Johnson Graduate School of Management"
+                decoding="async"
+              />
+            </div>
+            <div class="affiliation-logo-item">
+              <img
+                class="logo-accenture"
+                src="assets/logos/accenture.png?v=38"
+                alt="Accenture"
+                decoding="async"
+              />
+            </div>
+            <div class="affiliation-logo-item">
+              <img
+                class="logo-tr"
+                src="assets/logos/thomson-reuters.png?v=38"
+                alt="Thomson Reuters"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: RESEARCH & PREPRINTS — EDIT PAPERS OR ADD NEW <li class="entry-item"> BLOCKS BELOW
+             =============================================================== -->
+        <section id="panel-research" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-research">
+          <h2 class="section-heading">Research Program &amp; Work in Progress</h2>
+
+          <div class="research-prose">
+            <p>
+              My current research examines the epistemic norms governing human collaboration with long-horizon
+              autonomous agents&mdash;systems that plan, retrieve evidence, and execute multi-step workflows over
+              extended temporal horizons. Drawing on Bayesian epistemology, I focus on:
+            </p>
+          </div>
+
+          <ul class="entry-list">
+            <!-- Paper I -->
+            <li class="entry-item">
+              <h3 class="entry-title">
+                <span class="section-num">I.</span>From Value Embodiment to Value Persistence: Measuring Value-Memory Failures in Long-Horizon Conversational AI
+              </h3>
+              <p class="entry-summary">
+                An empirical and normative study at the CHIA HIVE Lab examining whether human value commitments persist
+                across multi-session handoffs and self-authored continuity notes in long-horizon conversational AI
+                systems.
+              </p>
+            </li>
+
+            <!-- Paper II -->
+            <li class="entry-item">
+              <h3 class="entry-title">
+                <span class="section-num">II.</span>Science within Sufficient Reason: A Humean and Kantian Analysis of Some Epistemic Principles
+              </h3>
+              <p class="entry-summary">
+                A metaphilosophical exploration of the justifications of contemporary scientific inference, with some
+                help from Hume and Kant.
+              </p>
+            </li>
+
+            <!-- Paper III -->
+            <li class="entry-item">
+              <h3 class="entry-title">
+                <span class="section-num">III.</span>The Epistemology of Human Testimony: Formalizing Improbable Testimony
+              </h3>
+              <p class="entry-summary">
+                Formalizes a Bayesian epistemology of evidence and human testimony&mdash;examining how testimonial
+                reports interact with an event&rsquo;s broader evidential footprint, in ongoing work with colleagues at
+                Cambridge.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: NOTES — ADD SHORT ESSAYS OR WORKING NOTES HERE WHEN READY
+             =============================================================== -->
+        <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-notes">
+          <h2 class="section-heading">Philosophical &amp; Technical Notes</h2>
+
+          <div class="research-prose">
+            <p>Forthcoming.</p>
+          </div>
+
+          <!-- TO ADD A NOTE LATER: Copy and uncomment the template below directly on GitHub:
+          <ul class="entry-list">
+            <li class="entry-item">
+              <h3 class="entry-title"><span class="section-num">I.</span>Your Note Title Here</h3>
+              <p class="entry-summary">Write your note summary or short essay paragraph here.</p>
+            </li>
+          </ul>
+          -->
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: HIGHLIGHTS — EDIT OR ADD PRESS & FEATURE SPOTLIGHTS BELOW
+             =============================================================== -->
+        <section id="panel-highlights" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-highlights">
+          <h2 class="section-heading">Highlights</h2>
+
+          <ul class="entry-list">
+            <li class="entry-item">
+              <h3 class="entry-title">
+                <a data-press="stthomas-mayo" href="https://news.stthomas.edu/innovative-thinking-drives-leading-edge-student-work-with-mayo-clinic/" target="_blank" rel="noopener noreferrer"><span class="section-num">I.</span>Interdisciplinary Healthcare Innovation Research with Mayo Clinic</a>
+              </h3>
+              <p class="entry-summary">
+                A feature spotlight highlighting some of the interdisciplinary oncology and healthcare innovation
+                research I conducted with the Mayo Clinic as a member of the Mayo Innovation Scholars Program
+                (2018&ndash;2019).
+              </p>
+              <div class="entry-actions">
+                <a data-press="stthomas-mayo" href="https://news.stthomas.edu/innovative-thinking-drives-leading-edge-student-work-with-mayo-clinic/" target="_blank" rel="noopener noreferrer" class="action-link">Read Article &rarr;</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: CURRICULUM VITAE (ORGANIZATION-FIRST + LINKEDIN PROGRESSION TIMELINE)
+             =============================================================== -->
+        <section id="panel-cv" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cv">
+          <div class="cv-container">
+            <h2 class="section-heading">Work &amp; Research Experience</h2>
+
+            <!-- Organization: Accenture Strategy (Location Underneath + 2-Role LinkedIn Timeline) -->
+            <div class="cv-org-block">
+              <div class="cv-org-header">
+                <h3 class="cv-org-name">Accenture Strategy</h3>
+                <span class="cv-org-location">New York, NY</span>
+              </div>
+              <div class="cv-timeline-list">
+                <div class="cv-role-row">
+                  <div class="cv-year">Oct. 2026 &ndash; Present</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Senior Strategy Consultant</div>
+                    <ul class="cv-bullet-list">
+                      <li>Banking &amp; Capital Markets / EPP</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cv-role-row">
+                  <div class="cv-year">June &ndash; Aug. 2025</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Summer Senior Strategy Consultant</div>
+                    <ul class="cv-bullet-list">
+                      <li>ASCDP Program</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Organization: CHIA / HIVE CAI Lab, University of Cambridge (2-Role Timeline) -->
+            <div class="cv-org-block">
+              <div class="cv-org-header">
+                <h3 class="cv-org-name">Centre for Human-Inspired Artificial Intelligence (CHIA), University of Cambridge</h3>
+                <span class="cv-org-location">Cambridge, UK</span>
+              </div>
+              <div class="cv-timeline-list">
+                <div class="cv-role-row">
+                  <div class="cv-year">Oct. 2026 &ndash; Present</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Affiliated Fellow, HIVE CAI Lab</div>
+                  </div>
+                </div>
+                <div class="cv-role-row">
+                  <div class="cv-year">July &ndash; Oct. 2026</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Visiting Researcher, HIVE CAI Lab</div>
+                    <ul class="cv-bullet-list">
+                      <li>Supervised by Dr. Malak Sadek</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Organization: Thomson Reuters (3 Progressive Roles Connected Upward by Timeline) -->
+            <div class="cv-org-block">
+              <div class="cv-org-header">
+                <h3 class="cv-org-name">Thomson Reuters</h3>
+                <span class="cv-org-location">Eagan, MN</span>
+              </div>
+              <div class="cv-timeline-list">
+                <div class="cv-role-row">
+                  <div class="cv-year">Oct. 2021 &ndash; July 2024</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Senior Associate &mdash; Client Services</div>
+                    <ul class="cv-bullet-list">
+                      <li>Co-Lead, TRI AI Education &amp; Safety Institute</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cv-role-row">
+                  <div class="cv-year">Sept. 2019 &ndash; Sept. 2021</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Data Analyst &mdash; Sales Enablement</div>
+                  </div>
+                </div>
+                <div class="cv-role-row">
+                  <div class="cv-year">June 2018 &ndash; Aug. 2019</div>
+                  <div class="cv-timeline-node" aria-hidden="true"><span class="cv-node-dot"></span></div>
+                  <div class="cv-role-body">
+                    <div class="cv-role-title">Product Management &amp; Development Intern</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="section-heading">Education</h2>
+
+            <!-- Institution: Cornell Johnson -->
+            <div class="cv-org-block">
+              <div class="cv-org-header">
+                <h3 class="cv-org-name">Samuel Curtis Johnson Graduate School of Management, Cornell University</h3>
+                <span class="cv-org-location">Ithaca, NY</span>
+              </div>
+              <div class="cv-single-row">
+                <div class="cv-year">2024 &ndash; 2026</div>
+                <div class="cv-role-body">
+                  <div class="cv-role-title">Master of Business Administration</div>
+                  <ul class="cv-bullet-list">
+                    <li>Consortium Fellow &amp; Academic Liaison</li>
+                    <li>Johnson Leadership Fellow</li>
+                    <li>Mortimer J. Adler Fellow</li>
+                    <li>Sustainable Business Fellow</li>
+                    <li>2026 Samuel C. Johnson Award in Sustainable Global Enterprise for Team Leadership</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Institution: University of St. Thomas -->
+            <div class="cv-org-block">
+              <div class="cv-org-header">
+                <h3 class="cv-org-name">Opus College of Business, University of St. Thomas</h3>
+                <span class="cv-org-location">St. Paul, MN</span>
+              </div>
+              <div class="cv-single-row">
+                <div class="cv-year">2019</div>
+                <div class="cv-role-body">
+                  <div class="cv-role-title">Bachelor of Arts in Business Management</div>
+                  <ul class="cv-bullet-list">
+                    <li>Mayo Clinic Innovation Scholar</li>
+                    <li>Varsity Men&rsquo;s Tennis &mdash; MIAC All-Conference &amp; ITA Academic Award</li>
+                    <li>Division I Men&rsquo;s Tennis Transfer from the University of North Dakota</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="journal-footer">
+    &copy; <span id="copyright-year">2026</span> Eshan Varma
+  </footer>
+
+  <!-- Bottom-Right "∞" Floating Motion Toggle (Automatically Hibernates When Tab Is Inactive) -->
+  <button
+    type="button"
+    id="infinity-toggle"
+    class="orbital-toggle-btn"
+    aria-pressed="true"
+    title="Toggle floating infinity symbols (automatically pauses and frees memory when tab is inactive)"
+  >
+    &infin;
+  </button>
+
+  <script src="script.js?v=40"></script>
+</body>
+</html>
