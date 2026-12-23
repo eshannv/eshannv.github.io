@@ -4,14 +4,15 @@ THIRD-PARTY OPEN-SOURCE FONT NOTICES
 The self-hosted web font files (.woff2) in this directory are free and open-source
 software distributed under the SIL Open Font License, Version 1.1 (OFL-1.1):
 
-1. EB Garamond (ebgaramond-normal-latin.woff2, ebgaramond-italic-400-latin.woff2)
-   Copyright (c) 2011, Georg Duffner (http://www.georgduffner.at/), and
-   Copyright (c) 2017, Octavio Pardo (https://github.com/octaviopardo/EBGaramond12),
-   with Reserved Font Name "EB Garamond".
+1. Archivo (archivo-variable-latin.woff2)
+   Copyright (c) 2017 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo),
+   designed by Omnibus-Type, with Reserved Font Name "Archivo", distributed under the
+   SIL Open Font License, Version 1.1.
 
-2. DM Sans (dmsans-regular-500-latin.woff2)
-   Copyright (c) 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts),
-   designed by Colophon Foundry, distributed under the SIL Open Font License, Version 1.1.
+2. Outfit (outfit-variable-latin.woff2)
+   Copyright (c) 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts),
+   designed by Rodrigo Fuenzalida & On Brand Investments Pty Ltd, distributed under the
+   SIL Open Font License, Version 1.1.
 
 --------------------------------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
